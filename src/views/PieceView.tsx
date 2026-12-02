@@ -6,7 +6,9 @@ import { AppointmentBand, PieceTile } from "./parts";
 export function PieceView({ slug }: { slug: string }) {
   const piece = getPiece(slug)!;
   const c = homeCollection(piece);
-  const more = piecesIn(c.slug).filter((p) => p.slug !== slug);
+  const more = piecesIn(c.slug)
+    .filter((p) => p.slug !== slug)
+    .slice(0, 6);
   const also = piece.collections.slice(1).map((s) => getCollection(s)!);
   const tone = piece.atmosphere === "ivory" ? "light" : "dark";
 
@@ -27,6 +29,9 @@ export function PieceView({ slug }: { slug: string }) {
             <h1 id="piece-title" className="t-display mt-6">
               {piece.name}
             </h1>
+            <p className="t-small mt-3">
+              Model {piece.code} <span className="text-[var(--fg-faint)]">({piece.nameTr})</span>
+            </p>
             <p className="t-body mt-6">{piece.summary}</p>
 
             <h2 className="t-small mt-10 text-[var(--fg-faint)]">In the photograph</h2>

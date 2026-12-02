@@ -98,6 +98,7 @@ export function QuickView({ piece, onClose }: QuickViewProps) {
           <h2 id="quickview-title" className="t-title mt-6">
             {piece.name}
           </h2>
+          <p className="t-small mt-2">Model {piece.code}</p>
           <p className="t-body mt-4">{piece.summary}</p>
           <h3 className="t-small mt-8 text-[var(--fg-faint)]">In the photograph</h3>
           <ul className="mt-3 grid gap-2 border-t border-[var(--rule)] pt-3">

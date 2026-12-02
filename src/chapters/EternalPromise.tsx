@@ -12,13 +12,15 @@ import { media } from "@/content/media";
 import { getPiece } from "@/content/catalogue";
 import { coverPoint, positionFor, useMotion } from "@/lib/motion";
 
-const M = media.solitaire;
+const M = media.es004003;
 const STONE = M.focal.stone;
 
 /**
  * Chapter V — The Eternal Promise. The emotional climax.
- * Darkness on black velvet. A narrow beam finds the stone; the camera dollies
- * slowly toward it; the light widens across the pedestal; the promise is spoken.
+ * Darkness. A narrow beam finds the stone of the Classic Solitaire; the camera
+ * dollies slowly toward it; the light widens until the whole photograph is lit;
+ * the promise is spoken. On wide screens the photograph hangs as a tall lit
+ * panel in the dark, shown whole and at full sharpness.
  */
 export function EternalPromise() {
   const root = useRef<HTMLElement>(null);
@@ -27,7 +29,7 @@ export function EternalPromise() {
   const cam = useRef<HTMLDivElement>(null);
   const beam = useRef<HTMLDivElement>(null);
   const copy = useRef<HTMLDivElement>(null);
-  const piece = getPiece("eternal-solitaire")!;
+  const piece = getPiece("classic-solitaire")!;
 
   useMotion(root, ({ desktop, reduce }) => {
     const sec = root.current!;
@@ -76,7 +78,7 @@ export function EternalPromise() {
       },
     });
     tl.to(beam.current, { opacity: 1, duration: 0.18, ease: "power1.out" }, 0)
-      .fromTo(cam.current, { scale: 1 }, { scale: desktop ? 1.18 : 1.12, duration: 0.7, ease: "power1.inOut" }, 0)
+      .fromTo(cam.current, { scale: 1 }, { scale: desktop ? 1.1 : 1.08, duration: 0.7, ease: "power1.inOut" }, 0)
       .to(spot.current, { "--ri": "24vmin", duration: 0.45, ease: "power1.inOut" }, 0.05)
       .to(spot.current, { "--rs": "150vmax", duration: 0.3, ease: "power2.in" }, 0.45)
       .to(beam.current, { opacity: 0.35, duration: 0.25 }, 0.5)
@@ -98,17 +100,17 @@ export function EternalPromise() {
       data-tone="dark"
       className="relative h-[100svh] min-h-[560px] overflow-hidden"
     >
-      {/* On portrait screens the stage extends above the frame so the stone can sit higher, clear of the words */}
-      <div ref={stage} className="absolute inset-x-0 bottom-0 top-0 portrait:-top-[26vh]">
+      {/* Portrait: the stage extends above the frame so the stone sits higher, clear of the words.
+          Wide screens: a centred 3:4 panel, taller than the screen, so the ring sits above the words. */}
+      <div ref={stage} className="promise-stage">
         <div ref={spot} className="spot absolute inset-0">
           <div ref={cam} className="absolute inset-0 will-change-transform">
             <Photo
-              k="solitaire"
+              k="es004003"
               alt={piece.alt}
-              sizes="100vw"
+              sizes="(orientation: portrait) 100vw, 98vh"
               className="absolute inset-0 h-full w-full"
               imgClassName="h-full w-full object-cover"
-              imgStyle={{ objectPosition: "61% 69%" }}
             />
             <Film slot="promise" className="absolute inset-0 h-full w-full object-cover" />
           </div>
@@ -123,10 +125,17 @@ export function EternalPromise() {
         </div>
         <Particles density={0.55} shaftX={0.5} shaftWidth={0.22} />
         <Vignette />
+        <div aria-hidden="true" className="promise-panel-edges" />
         <Grain />
       </div>
 
-      <div ref={copy} className="relative z-40 mx-auto flex h-full max-w-[1100px] flex-col items-center justify-end px-6 pb-[9vh] text-center">
+      {/* Shade under the words, so they read over the lit marble */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-[46%]"
+        style={{ background: "linear-gradient(to top, rgb(11 11 13 / 0.92), rgb(11 11 13 / 0.55) 55%, transparent)" }}
+      />
+      <div ref={copy} className="relative z-40 mx-auto flex h-full max-w-[1100px] flex-col items-center justify-end px-6 pb-[7vh] text-center">
         <ChapterMark id="promise" className="justify-center" />
         <h2 id="promise-title" data-heading className="t-display mt-6">
           Some Moments Are Forever.

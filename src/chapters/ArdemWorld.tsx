@@ -6,7 +6,7 @@ import gsap from "gsap";
 import { Photo } from "@/components/Photo";
 import { QuickView } from "@/components/QuickView";
 import { ChapterMark } from "@/components/Cinema";
-import { collections, getPiece, type Piece } from "@/content/catalogue";
+import { collections, getPiece, pieces, type CollectionSlug, type Piece } from "@/content/catalogue";
 import { site } from "@/content/site";
 import { useMotion } from "@/lib/motion";
 
@@ -14,13 +14,13 @@ import { useMotion } from "@/lib/motion";
  * Where each collection hangs on the wall: an asymmetric two-column hang with
  * staggered heights, so no two frames line up like product cards.
  */
-const HANG: Record<string, { li: string; aspect: string; sizes: string }> = {
-  rings: { li: "min-[900px]:col-start-1 min-[900px]:col-span-7", aspect: "aspect-[10/7]", sizes: "(min-width: 900px) 56vw, 92vw" },
-  statement: { li: "min-[900px]:col-start-9 min-[900px]:col-span-4 min-[900px]:mt-[24vh]", aspect: "aspect-[4/5]", sizes: "(min-width: 900px) 30vw, 80vw" },
-  necklaces: { li: "min-[900px]:col-start-2 min-[900px]:col-span-4 min-[900px]:-mt-[6vh]", aspect: "aspect-[3/4]", sizes: "(min-width: 900px) 30vw, 80vw" },
-  bridal: { li: "min-[900px]:col-start-7 min-[900px]:col-span-6 min-[900px]:mt-[14vh]", aspect: "aspect-square", sizes: "(min-width: 900px) 46vw, 92vw" },
+const HANG: Record<CollectionSlug, { li: string; aspect: string; sizes: string }> = {
+  bridal: { li: "min-[900px]:col-start-1 min-[900px]:col-span-6", aspect: "aspect-[5/6]", sizes: "(min-width: 900px) 48vw, 92vw" },
+  colour: { li: "min-[900px]:col-start-9 min-[900px]:col-span-4 min-[900px]:mt-[24vh]", aspect: "aspect-[3/4]", sizes: "(min-width: 900px) 30vw, 80vw" },
+  statement: { li: "min-[900px]:col-start-2 min-[900px]:col-span-4 min-[900px]:-mt-[6vh]", aspect: "aspect-[3/4]", sizes: "(min-width: 900px) 30vw, 80vw" },
+  bands: { li: "min-[900px]:col-start-7 min-[900px]:col-span-6 min-[900px]:mt-[14vh]", aspect: "aspect-[5/4]", sizes: "(min-width: 900px) 46vw, 92vw" },
 };
-const ORDER = ["rings", "statement", "necklaces", "bridal"] as const;
+const ORDER: CollectionSlug[] = ["bridal", "colour", "statement", "bands"];
 
 /**
  * Chapter VI — The ARDEM World. The collections hang like a small exhibition;
@@ -77,7 +77,7 @@ export function ArdemWorld() {
           </h2>
         </div>
         <p className="t-body self-end min-[900px]:col-span-4 min-[900px]:col-start-9">
-          Four pieces, four ways in. Open any piece for a closer look, or ask to see it in private.
+          {pieces.length} pieces in four collections. Open any piece for a closer look, or ask to see it in private.
         </p>
       </header>
 
@@ -105,7 +105,9 @@ export function ArdemWorld() {
                     <h3 id={`hang-${slug}`} className="font-serif text-[1.85rem] font-light leading-tight">
                       {c.name}
                     </h3>
-                    <p className="t-small">{p.name}</p>
+                    <p className="t-small">
+                      {p.name}, {p.code}
+                    </p>
                   </div>
                   <div className="flex flex-wrap gap-x-6">
                     <button type="button" className="link-line" onClick={() => setActive(p)} aria-haspopup="dialog">

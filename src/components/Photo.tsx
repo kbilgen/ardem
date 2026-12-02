@@ -39,7 +39,7 @@ export function Photo({ k, alt, sizes, priority, className, imgClassName, style,
         decoding={priority ? "sync" : "async"}
         draggable={false}
         className={imgClassName}
-        style={{ backgroundColor: m.tone, ...imgStyle }}
+        style={{ backgroundColor: m.tone, objectPosition: `${m.focus.x * 100}% ${m.focus.y * 100}%`, ...imgStyle }}
       />
     </picture>
   );

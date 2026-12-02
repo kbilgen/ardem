@@ -1,0 +1,248 @@
+{
+  "ar002401": {
+    "width": 1199,
+    "height": 1312,
+    "widths": [
+      480,
+      800,
+      1199
+    ],
+    "tone": "#c5a9a4"
+  },
+  "ar002402": {
+    "width": 1086,
+    "height": 1448,
+    "widths": [
+      480,
+      800,
+      1086
+    ],
+    "tone": "#e4d6d5"
+  },
+  "es004001": {
+    "width": 1086,
+    "height": 1448,
+    "widths": [
+      480,
+      800,
+      1086
+    ],
+    "tone": "#dac5ba"
+  },
+  "es004002": {
+    "width": 1227,
+    "height": 1281,
+    "widths": [
+      480,
+      800,
+      1227
+    ],
+    "tone": "#f6f5f5"
+  },
+  "es004003": {
+    "width": 1086,
+    "height": 1448,
+    "widths": [
+      480,
+      800,
+      1086
+    ],
+    "tone": "#e8d4cc"
+  },
+  "es004004": {
+    "width": 1086,
+    "height": 1448,
+    "widths": [
+      480,
+      800,
+      1086
+    ],
+    "tone": "#dac5c0"
+  },
+  "es004005": {
+    "width": 1086,
+    "height": 1448,
+    "widths": [
+      480,
+      800,
+      1086
+    ],
+    "tone": "#e4cfc4"
+  },
+  "es004006": {
+    "width": 1086,
+    "height": 1448,
+    "widths": [
+      480,
+      800,
+      1086
+    ],
+    "tone": "#e4d2c7"
+  },
+  "es004007": {
+    "width": 1086,
+    "height": 1448,
+    "widths": [
+      480,
+      800,
+      1086
+    ],
+    "tone": "#e8d3c9"
+  },
+  "es004008": {
+    "width": 1086,
+    "height": 1448,
+    "widths": [
+      480,
+      800,
+      1086
+    ],
+    "tone": "#dccbc5"
+  },
+  "es004009": {
+    "width": 1086,
+    "height": 1448,
+    "widths": [
+      480,
+      800,
+      1086
+    ],
+    "tone": "#d3b8ab"
+  },
+  "es004010": {
+    "width": 1122,
+    "height": 1402,
+    "widths": [
+      480,
+      800,
+      1122
+    ],
+    "tone": "#dcc8be"
+  },
+  "es004011": {
+    "width": 1086,
+    "height": 1448,
+    "widths": [
+      480,
+      800,
+      1086
+    ],
+    "tone": "#dbbca6"
+  },
+  "es004012": {
+    "width": 1086,
+    "height": 1448,
+    "widths": [
+      480,
+      800,
+      1086
+    ],
+    "tone": "#dcc2b3"
+  },
+  "es004013": {
+    "width": 1122,
+    "height": 1402,
+    "widths": [
+      480,
+      800,
+      1122
+    ],
+    "tone": "#cfbeb4"
+  },
+  "es004014": {
+    "width": 1086,
+    "height": 1448,
+    "widths": [
+      480,
+      800,
+      1086
+    ],
+    "tone": "#e3cdc7"
+  },
+  "es004015": {
+    "width": 1086,
+    "height": 1448,
+    "widths": [
+      480,
+      800,
+      1086
+    ],
+    "tone": "#e2cdc2"
+  },
+  "es004016": {
+    "width": 1086,
+    "height": 1448,
+    "widths": [
+      480,
+      800,
+      1086
+    ],
+    "tone": "#e8d5cc"
+  },
+  "gr003001": {
+    "width": 1086,
+    "height": 1448,
+    "widths": [
+      480,
+      800,
+      1086
+    ],
+    "tone": "#e3c3b0"
+  },
+  "gr003002": {
+    "width": 1536,
+    "height": 1024,
+    "widths": [
+      768,
+      1152,
+      1536
+    ],
+    "tone": "#d6b4af"
+  },
+  "gr003003": {
+    "width": 1199,
+    "height": 1312,
+    "widths": [
+      480,
+      800,
+      1199
+    ],
+    "tone": "#d5afac"
+  },
+  "es004005-stage": {
+    "width": 912,
+    "height": 724,
+    "widths": [
+      480,
+      800,
+      912
+    ],
+    "tone": "#dacbc4"
+  },
+  "es004006-stage": {
+    "width": 912,
+    "height": 912,
+    "widths": [
+      480,
+      800,
+      912
+    ],
+    "tone": "#dacec6"
+  },
+  "es004006-stone": {
+    "width": 282,
+    "height": 282,
+    "widths": [
+      282
+    ],
+    "tone": "#97b09d"
+  },
+  "es004006-side": {
+    "width": 239,
+    "height": 239,
+    "widths": [
+      239
+    ],
+    "tone": "#b8c4ba"
+  }
+}

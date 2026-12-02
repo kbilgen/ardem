@@ -9,41 +9,41 @@ import { Film } from "@/components/Film";
 import { ChapterMark, Grain } from "@/components/Cinema";
 import { media } from "@/content/media";
 import { getPiece } from "@/content/catalogue";
-import { asset } from "@/lib/paths";
 import { useMotion } from "@/lib/motion";
 
-const STONE = media.emerald.focal.stone;
+const STONE = media["es004006-stage"].focal.stone;
 
 const DETAILS = [
-  { k: "emerald-halo" as const, text: "Round and pear-shaped stones gathered around the green in yellow gold." },
-  { k: "emerald-shoulder" as const, text: "A green baguette set into the shoulder." },
+  { k: "es004006-stone" as const, text: "An oval green emerald, held in four claws." },
+  { k: "es004006-side" as const, text: "A round white stone on each side." },
 ];
 
 /**
  * Chapter III — The Emerald Experience.
- * The black warms into deep emerald under champagne light. The ring opens out
- * of the silk, the camera eases toward the stone, and two close-ups follow.
+ * The black warms into deep emerald under drifting champagne light. The Oval
+ * Emerald Ring opens out of the dark, the camera eases toward the stone, and two
+ * close-ups follow.
  */
 export function Emerald() {
   const root = useRef<HTMLElement>(null);
-  const silk = useRef<HTMLDivElement>(null);
+  const glow = useRef<HTMLDivElement>(null);
   const reveal = useRef<HTMLDivElement>(null);
   const inner = useRef<HTMLDivElement>(null);
-  const piece = getPiece("emerald-halo-ring")!;
+  const piece = getPiece("oval-emerald-ring")!;
 
   useMotion(root, ({ desktop, reduce }) => {
     if (reduce) return;
     const sec = root.current!;
 
-    // Layered silk drifts slower than the page.
-    gsap.fromTo(silk.current, { yPercent: -8, scale: 1.15 }, {
+    // Layered light drifts slower than the page.
+    gsap.fromTo(glow.current, { yPercent: -8, scale: 1.15 }, {
       yPercent: 8,
       scale: 1.05,
       ease: "none",
       scrollTrigger: { trigger: sec, start: "top bottom", end: "bottom top", scrub: true },
     });
 
-    // The ring opens from the silk, then the camera eases toward the stone.
+    // The ring opens from the dark, then the camera eases toward the stone.
     gsap.set(inner.current, { transformOrigin: `${STONE.x * 100}% ${STONE.y * 100}%` });
     const ring = gsap.timeline({
       defaults: { ease: "none" },
@@ -98,13 +98,16 @@ export function Emerald() {
       data-tone="dark"
       className="relative overflow-hidden py-[16vh]"
     >
-      {/* Layered silk: the photograph's own satin, blurred, as the room's walls */}
-      <div ref={silk} aria-hidden="true" className="absolute inset-[-12%] opacity-45 will-change-transform">
-        <picture>
-          <source type="image/avif" srcSet={asset("/images/emerald-silk.avif")} />
-          <img src={asset("/images/emerald-silk.webp")} alt="" className="h-full w-full object-cover" />
-        </picture>
-      </div>
+      {/* Layered light: champagne and emerald pools drifting behind the room */}
+      <div
+        ref={glow}
+        aria-hidden="true"
+        className="absolute inset-[-12%] will-change-transform"
+        style={{
+          background:
+            "radial-gradient(38% 32% at 26% 30%, rgb(13 89 70 / 0.55), transparent 70%), radial-gradient(30% 28% at 78% 72%, rgb(198 164 107 / 0.16), transparent 70%), radial-gradient(45% 40% at 60% 20%, rgb(13 89 70 / 0.35), transparent 72%)",
+        }}
+      />
       <div
         aria-hidden="true"
         className="absolute inset-0"
@@ -146,8 +149,8 @@ export function Emerald() {
             <Link href={`/pieces/${piece.slug}/`} className="btn">
               View the {piece.name}
             </Link>
-            <Link href="/collections/statement/" className="link-line">
-              Statement Pieces
+            <Link href="/collections/colour/" className="link-line">
+              Coloured Stones
             </Link>
           </div>
         </div>
@@ -155,13 +158,13 @@ export function Emerald() {
         <figure className="m-0 min-[900px]:col-span-7 min-[900px]:col-start-6 min-[900px]:row-start-1">
           <div ref={reveal} className="relative aspect-square overflow-hidden shadow-[0_60px_120px_-40px_rgb(0_0_0/0.7)]">
             <div ref={inner} className="absolute inset-0 will-change-transform">
-              <Photo k="emerald" alt={piece.alt} sizes="(min-width: 900px) 52vw, 92vw" className="h-full w-full" imgClassName="h-full w-full object-cover" />
+              <Photo k="es004006-stage" alt={piece.alt} sizes="(min-width: 900px) 52vw, 92vw" className="h-full w-full" imgClassName="h-full w-full object-cover" />
               <Film slot="emerald" className="absolute inset-0 h-full w-full object-cover" />
             </div>
           </div>
           <figcaption className="t-small mt-4 flex justify-between gap-6 text-[var(--fg-faint)]">
             <span>{piece.name}</span>
-            <span className="hidden sm:inline">Statement Pieces</span>
+            <span>{piece.code}</span>
           </figcaption>
         </figure>
       </div>

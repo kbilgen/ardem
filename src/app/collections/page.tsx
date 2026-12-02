@@ -3,7 +3,7 @@ import { CollectionsView } from "@/views/CollectionsView";
 
 export const metadata: Metadata = {
   title: "The Collections",
-  description: "Rings, necklaces, statement pieces and bridal jewellery by ARDEM.",
+  description: "Bridal solitaires, coloured stones, statement pieces and bracelets by ARDEM.",
 };
 
 export default function CollectionsPage() {

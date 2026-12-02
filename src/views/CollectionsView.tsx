@@ -7,7 +7,7 @@ export function CollectionsView() {
   return (
     <>
       <section data-atmo="obsidian" data-tone="dark" aria-labelledby="collections-title" className="pb-[12vh]">
-        <PageHeader id="collections-title" title="The Collections" line="Rings, necklaces, statement pieces and bridal." />
+        <PageHeader id="collections-title" title="The Collections" line="Bridal solitaires, coloured stones, statement pieces, bands and bracelets." />
 
         <ol className="mx-auto mt-[12vh] grid max-w-[1320px] gap-[14vh] px-6 md:px-10">
           {collections.map((c, i) => {

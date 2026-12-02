@@ -4,7 +4,7 @@ Higgsfield wasn't connected while this site was built, so every chapter currentl
 
 ## How the films fit the site
 
-**The page is the camera.** Scroll already performs the pull-back (I), the loupe tour (II), the push toward the stone (III), the push-in to the pearl (IV) and the dolly (V). So the films for the site are **living stills**:
+**The page is the camera.** Scroll already performs the pull-back (I), the loupe tour (II), the push toward the stone (III), the push-in to the star (IV) and the dolly (V). So the films for the site are **living stills**:
 
 - locked framing that matches the photograph,
 - only light, reflection, fabric and focus moving,
@@ -20,7 +20,7 @@ A film that also moves its own camera would fight the scroll choreography and ma
 | Duration | 6–8 s (site loops) · 8–10 s (campaign cuts) |
 | Frame rate | 24 fps |
 | Aspect / size | 16:9 at 1920×1080 (desktop) **and** 9:16 at 1080×1920 (mobile), generated separately, not cropped |
-| Mobile framing | Stone or pearl in the **upper 40%** of the frame (the words sit below it on phones) |
+| Mobile framing | The stone in the **upper 40%** of the frame (the words sit below it on phones) |
 | Motion strength | Low. If the tool exposes a motion or creativity slider, keep it in the lowest third |
 | Audio | None |
 | Seed | Keep the seed of an accepted 16:9 take when generating its 9:16 twin |
@@ -45,39 +45,39 @@ changing stone count, extra stones, missing stones, morphing gemstone, melting m
 
 ### FILM 01 — The Diamond Reveal → slot `arrival` (Chapter I, opening hero)
 
-Reference: `assets/source/brilliance.png`
+Reference: `assets/source/products/GR003002.jpg` (V Stern Ring, landscape)
 
 ```
-Ultra-realistic luxury jewellery film. The exact ring from the reference image: a round brilliant-cut clear diamond held in four polished white-metal claws on a slender white-metal band, resting on black velvet scattered with fine gold glitter. Complete darkness around the ring. A single controlled beam of warm amber light moves very slowly across the diamond from left to right, so light travels facet by facet across the crown and fire flickers naturally inside the stone. Soft warm bokeh points glow and breathe gently in the background. Locked-off camera, macro lens, shallow depth of field, focus held on the diamond. Natural, minimal reflections. Powerful, mysterious, exclusive. High-end jewellery advertising, photorealistic, 8K detail.
+Ultra-realistic luxury jewellery film. The exact ring from the reference image: a V-shaped white-metal band lined with small round white stones, two orange pear-shaped stones and a round white centre stone at the point of the V, with "Ardem" engraved inside the band, resting on polished pink-veined marble with soft pink roses blurred behind. A slow beam of warm light travels across the stones from left to right; the orange stones glow from within and the round centre stone sparkles naturally. Soft bokeh points breathe gently on the marble. Locked-off camera, macro lens, shallow depth of field on the centre stone. Powerful, warm, exclusive. Photorealistic high-end jewellery advertising.
 ```
-Camera: locked (no movement). Loop: yes.
+Camera: locked. Loop: yes. Keep the engraving legible and unchanged.
 
 ### FILM 02 — The Emerald Story → slot `emerald` (Chapter III)
 
-Reference: `assets/source/emerald.png`
+Reference: `assets/source/products/ES004006.jpg` (Oval Emerald Ring). The site frames it square: generate 1:1 if the tool allows.
 
 ```
-Ultra-realistic luxury jewellery film. The exact ring from the reference image: a rectangular step-cut (emerald-cut) green emerald in yellow-gold claws, framed by a halo of round and pear-shaped white diamonds, with a slim green baguette set into the yellow-gold shoulder, resting in deep folds of saturated emerald-green satin. Soft champagne-gold light drifts slowly across the satin folds, the fabric moves almost imperceptibly as if touched by air, and the green stone catches the light so its step-cut facets glow from within. The diamond halo glints softly as the light passes. Locked-off camera, macro lens, shallow depth of field on the stone. Royal, elegant, captivating. Photorealistic high-end jewellery advertising.
+Ultra-realistic luxury jewellery film. The exact ring from the reference image: an oval green emerald held in four white-metal claws, with one round white stone on each side, on a polished white-metal band, resting on white marble with peach roses blurred behind. Soft champagne-gold light drifts slowly across the marble; the emerald glows from within and the two side stones glint as the light passes. Locked-off camera, macro lens, shallow depth of field on the emerald. Royal, elegant, captivating. Photorealistic high-end jewellery advertising.
 ```
 Camera: locked, or the gentlest slow push (≤3%). Loop: yes.
 
-### FILM 03 — The Pearl Poetry → slot `gold` (Chapter IV)
+### FILM 03 — The Poetry of Gold → slot `gold` (Chapter IV)
 
-Reference: `assets/source/pearl.png` (the site shows a 3:4 crop, so frame the pearl and chain centrally)
+Reference: `assets/source/products/GR003001.jpg` (Star Ring, 3:4)
 
 ```
-Ultra-realistic luxury jewellery film. The exact necklace from the reference image: a single round white pearl with soft lustre on a small gold bail, hanging from a fine yellow-gold cable chain, resting on warm ivory silk satin. Warm morning sunlight moves slowly across the silk, the satin ripples very gently, and the pearl's surface shows a soft travelling highlight and subtle orient. Faint, soft botanical leaf shadows drift slowly across the fabric. Locked-off camera, macro lens, shallow depth of field on the pearl. Feminine, delicate, timeless. Photorealistic high-end jewellery advertising.
+Ultra-realistic luxury jewellery film. The exact ring from the reference image: an open band of stars in polished yellow gold, alternating with white-metal stars set with small white stones, with a "585" hallmark inside the band, resting on warm cream marble with pink roses blurred behind. Warm morning sunlight moves slowly across the ring; the polished gold stars catch a travelling highlight and the stone-set stars sparkle softly. Faint soft leaf shadows drift across the marble. Locked-off camera, macro lens, shallow depth of field on the front star. Feminine, delicate, timeless. Photorealistic high-end jewellery advertising.
 ```
-Camera: locked. Loop: yes. Deliver 16:9 and a 3:4 (1536×2048) version if the tool allows; otherwise 9:16.
+Camera: locked. Loop: yes. Deliver 3:4 (1536×2048) if the tool allows; otherwise 9:16.
 
 ### FILM 04 — The Eternal Solitaire → slot `promise` (Chapter V, the climax)
 
-Reference: `assets/source/solitaire.png`
+Reference: `assets/source/products/ES004003.jpg` (Classic Solitaire, 3:4)
 
 ```
-Ultra-realistic luxury jewellery film. The exact ring from the reference image: a round brilliant-cut clear diamond in a four-claw polished white-metal setting on a slim white-metal band, resting on a ridged black velvet pedestal. Deep darkness. A narrow spotlight from above falls on the diamond; natural reflections move slowly across its facets, and a single soft star glint breathes on the polished band. Fine dust drifts slowly through the beam. Locked-off camera, macro lens, elegant cinematic depth of field, the diamond in perfect focus. Eternal love, sophistication, iconic luxury. Photorealistic high-end jewellery advertising.
+Ultra-realistic luxury jewellery film. The exact ring from the reference image: a single round white stone held in four square white-metal claws above a plain polished band, resting on white marble with peach roses blurred behind. The scene begins in near darkness; a narrow spotlight from above falls on the stone, natural reflections move slowly across its facets, and the light gradually widens across the marble until the whole scene is softly lit. Fine dust drifts through the beam. Locked-off camera, macro lens, the stone in perfect focus. Eternal love, sophistication, iconic luxury. Photorealistic high-end jewellery advertising.
 ```
-Camera: locked. Loop: yes.
+Camera: locked. Loop: optional (the light build works better as a one-shot, played once when the chapter opens).
 
 ### Opening hero sequence
 
@@ -85,17 +85,17 @@ The opening hero is **FILM 01 in the `arrival` slot**. The page wraps it in the 
 
 ### TRANSITION T1 — Into emerald → slot `veil-emerald` (top of Chapter III)
 
-Text-to-video or image-to-video from a dark frame of `emerald.png`.
+Text-to-video, or image-to-video from a darkened frame of `ES004006.jpg`.
 
 ```
-Abstract luxury film. Deep black frame. Slowly, soft champagne-gold light reveals heavy folds of emerald-green satin emerging from darkness, the fabric moving very slowly like a breath. No jewellery, no objects, no text. Smooth, slow, photorealistic fabric, shallow depth of field, cinematic grade, deep blacks.
+Abstract luxury film. Deep black frame. Slowly, soft champagne-gold light reveals deep emerald-green light pooling on dark marble, moving very slowly like a breath. No jewellery, no objects, no text. Smooth, slow, photorealistic fabric, shallow depth of field, cinematic grade, deep blacks.
 ```
 6–8 s, loop, 16:9 and 9:16. Shown at 60% opacity, masked into the top of the chapter.
 
 ### TRANSITION T2 — Into night → slot `veil-black` (bottom of Chapter IV)
 
 ```
-Abstract luxury film. Warm ivory silk satin in soft folds, lit by gentle warm light that slowly fades away until the silk falls into deep black, as if evening arrives. No jewellery, no objects, no text. Slow, photorealistic fabric, cinematic grade.
+Abstract luxury film. Warm cream marble with blurred pink roses, lit by gentle warm light that slowly fades away until the scene falls into deep black, as if evening arrives. No jewellery, no objects, no text. Slow, photorealistic fabric, cinematic grade.
 ```
 6–8 s, loop (the encoder's `--loop` will blend the ends), 16:9 and 9:16.
 
@@ -109,7 +109,7 @@ These follow the brief's scene descriptions literally. Use them for social, paid
 |---|---|---|---|
 | C1 | Diamond Reveal | Extreme facet macro → slow pull-back → slight orbit, ending on the reference frame | 8–10 s |
 | C2 | Emerald Story | Macro on the green stone → slow orbit around the ring → hold on the reference frame | 8–10 s |
-| C3 | Pearl Poetry | Macro on the pearl's surface → gentle drift along the chain → necklace on silk | 8 s |
+| C3 | Poetry of Gold | Macro on a stone-set star → gentle drift along the band → the full Star Ring on marble | 8 s |
 | C4 | Eternal Solitaire | Darkness → narrow spotlight → slow dolly toward the stone → hero frame | 8–10 s |
 
 Add to each prompt: *"The camera move ends exactly on the composition of the reference image."* Keep the negative prompt.

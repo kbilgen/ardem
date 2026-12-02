@@ -13,7 +13,7 @@ export const site = {
   subline: "An Expression of Timeless Beauty.",
   closing: "Elegance Is Eternal.",
   description:
-    "ARDEM fine jewellery. Solitaires, an emerald halo ring and a pearl pendant, presented as a private viewing.",
+    "ARDEM fine jewellery: solitaires, coloured stones, statement pieces and bracelets, presented as a private viewing.",
   url: "https://ardem.example", // PLACEHOLDER: production domain
 
   contact: {

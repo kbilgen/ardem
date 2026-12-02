@@ -15,7 +15,9 @@ export function PieceTile({ piece, sizes, aspect = "aspect-[4/5]", headingLevel 
       </Link>
       <div className="wall-label mt-5">
         <H className="font-serif text-[1.7rem] font-light leading-tight">{piece.name}</H>
-        <p className="t-small mt-1">{c.name}</p>
+        <p className="t-small mt-1">
+          {c.name}, model {piece.code}
+        </p>
         <p className="t-small mt-3 max-w-[38ch] text-[var(--fg-faint)]">{piece.summary}</p>
         <Link href={`/pieces/${piece.slug}/`} className="link-line mt-2">
           View the piece

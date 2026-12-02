@@ -55,7 +55,7 @@ export function LoupeImage({ piece, priority }: { piece: Piece; priority?: boole
   };
 
   return (
-    <figure className="m-0">
+    <figure className="m-0 mx-auto" style={{ maxWidth: `calc(82svh * ${m.width / m.height})` }}>
       <div
         ref={frame}
         className={`relative w-full select-none overflow-hidden ${pinned ? "touch-none" : ""}`}

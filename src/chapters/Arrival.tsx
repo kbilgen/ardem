@@ -12,14 +12,16 @@ import { site } from "@/content/site";
 import { getPiece } from "@/content/catalogue";
 import { coverPoint, positionFor, useMotion } from "@/lib/motion";
 
-const M = media.brilliance;
+const M = media.gr003002;
 const STONE = M.focal.stone;
 
 /**
  * Chapter I — The Arrival.
- * Darkness; a warm light finds a single facet; the brand rises; scrolling pulls
- * the camera back until the whole ring stands in the light, then the light dims
- * into the next chapter.
+ * Darkness; a warm light finds the white stone at the point of the V Stern ring;
+ * the brand rises; scrolling pulls the camera back until the whole ring stands
+ * in the light, with ARDEM engraved inside its band, then the light dims into
+ * the next chapter. On wide screens the photograph is lit on the right and the
+ * name stands in the darkness on the left.
  */
 export function Arrival() {
   const root = useRef<HTMLElement>(null);
@@ -30,12 +32,11 @@ export function Arrival() {
   const dim = useRef<HTMLDivElement>(null);
   const glint = useRef<HTMLDivElement>(null);
   const copy = useRef<HTMLDivElement>(null);
-  const piece = getPiece("dawn-solitaire")!;
+  const piece = getPiece("v-stern-ring")!;
 
   useMotion(root, ({ desktop, reduce }) => {
     const sec = root.current!;
-    // Portrait phones end the pull-back a little wider so more of the ring shows.
-    const endScale = window.matchMedia("(orientation: portrait)").matches ? 0.9 : 1;
+    const endScale = 1;
     const img = lens.current!.querySelector("img")!;
 
     // Keep the stone where the composition wants it on any screen, and aim the
@@ -43,7 +44,7 @@ export function Arrival() {
     const frame = () => {
       const box = stage.current!.getBoundingClientRect();
       const portrait = box.height > box.width;
-      const target = portrait ? { x: 0.5, y: 0.4 } : { x: 0.63, y: 0.5 };
+      const target = portrait ? { x: 0.5, y: 0.4 } : { x: 0.5, y: 0.5 };
       const pos = positionFor(box, M, STONE, target);
       img.style.objectPosition = `${(pos.x * 100).toFixed(2)}% ${(pos.y * 100).toFixed(2)}%`;
       const p = coverPoint(box, M, STONE, pos);
@@ -119,19 +120,20 @@ export function Arrival() {
       data-tone="dark"
       className="relative h-[100svh] min-h-[560px] overflow-hidden"
     >
-      {/* On portrait screens the stage extends above the frame so the stone sits higher, clear of the name */}
-      <div ref={stage} className="absolute inset-x-0 bottom-0 top-0 portrait:-top-[18vh]">
+      {/* Portrait: the photograph fills the top two thirds, so the whole ring fits and the name
+          stands in the dark beneath it. Wide screens: the stage starts at 30vw, leaving the name
+          in the dark on the left. */}
+      <div ref={stage} className="absolute inset-x-0 bottom-0 top-0 portrait:bottom-[34%] min-[900px]:landscape:left-[30vw]">
         <div ref={spot} className="spot absolute inset-0">
           <div ref={cam} className="absolute inset-0 will-change-transform">
             <div ref={lens} className="absolute inset-0 will-change-transform">
               <Photo
-                k="brilliance"
+                k="gr003002"
                 alt={piece.alt}
-                sizes="100vw"
+                sizes="(orientation: portrait) 100vh, 72vw"
                 priority
                 className="absolute inset-0 h-full w-full"
                 imgClassName="h-full w-full object-cover"
-                imgStyle={{ objectPosition: "69% 50%" }}
               />
               <Film slot="arrival" className="absolute inset-0 h-full w-full object-cover" />
             </div>
@@ -141,6 +143,11 @@ export function Arrival() {
         <div ref={dim} aria-hidden="true" className="pointer-events-none absolute inset-0 bg-obsidian opacity-0" />
         <Particles density={0.7} />
         <Vignette />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 left-0 z-20 hidden w-[26%] min-[900px]:landscape:block"
+          style={{ background: "linear-gradient(to right, #0b0b0d, rgb(11 11 13 / 0.6) 45%, transparent)" }}
+        />
         <Grain />
       </div>
 

@@ -24,11 +24,11 @@ export type FilmSlot = {
 };
 
 export const films = {
-  arrival: { name: "arrival", poster: "brilliance", ready: false },
-  emerald: { name: "emerald", poster: "emerald", ready: false },
-  gold: { name: "gold", poster: "pearl-portrait", ready: false },
-  promise: { name: "promise", poster: "solitaire", ready: false },
-  /** Transition veils: light drifting from black into emerald silk, and ivory silk dimming to black. */
-  veilEmerald: { name: "veil-emerald", poster: "emerald", ready: false },
-  veilBlack: { name: "veil-black", poster: "pearl-portrait", ready: false },
+  arrival: { name: "arrival", poster: "gr003002", ready: false },
+  emerald: { name: "emerald", poster: "es004006-stage", ready: false },
+  gold: { name: "gold", poster: "gr003001", ready: false },
+  promise: { name: "promise", poster: "es004003", ready: false },
+  /** Transition veils: light drifting from black into emerald, and ivory dimming to black. */
+  veilEmerald: { name: "veil-emerald", poster: "es004006-stage", ready: false },
+  veilBlack: { name: "veil-black", poster: "gr003001", ready: false },
 } satisfies Record<string, FilmSlot>;

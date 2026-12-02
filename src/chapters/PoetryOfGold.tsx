@@ -8,27 +8,26 @@ import { Photo } from "@/components/Photo";
 import { Film } from "@/components/Film";
 import { ChapterMark } from "@/components/Cinema";
 import { getPiece } from "@/content/catalogue";
+import { media } from "@/content/media";
 import { useMotion } from "@/lib/motion";
 
-/**
- * Where the close-up sits inside the portrait crop, in fractions of the frame.
- * Both are cut from the same photograph by scripts/prepare-images.py:
- * portrait = source x 148–916, y 0–1024; close-up = x 321–751, y 389–962.
- */
-const MACRO = { x: 173 / 768, y: 389 / 1024, w: 430 / 768, h: 573 / 1024 };
+/** The stone-set star at the front of the ring: where the camera pushes in. */
+const STAR = media.gr003001.focal.star;
+/** How far the camera pushes in; the photograph keeps its detail up to here. */
+const PUSH = 1.8;
 
 /**
  * Chapter IV — The Poetry of Gold.
- * An ivory room, lit from above. The pendant floats a little, the photograph drifts slower than
- * the page, and the camera pushes in until the pearl fills the frame.
+ * An ivory room, lit from above. The Star Ring floats a little, the photograph
+ * drifts slower than the page, and the camera pushes in on the stone-set star
+ * at its front.
  */
 export function PoetryOfGold() {
   const root = useRef<HTMLElement>(null);
   const drift = useRef<HTMLDivElement>(null);
   const float = useRef<HTMLDivElement>(null);
   const zoom = useRef<HTMLDivElement>(null);
-  const macro = useRef<HTMLDivElement>(null);
-  const piece = getPiece("pearl-drop-pendant")!;
+  const piece = getPiece("star-ring")!;
 
   useMotion(root, ({ desktop, reduce }) => {
     if (reduce) return;
@@ -41,15 +40,12 @@ export function PoetryOfGold() {
     });
     gsap.to(float.current, { y: -9, duration: 3.8, ease: "sine.inOut", yoyo: true, repeat: -1 });
 
-    // Push in toward the pearl; the close-up (cut from the same photograph and
-    // laid exactly over its own region) dissolves in as the camera arrives.
-    const push = gsap.timeline({
-      defaults: { ease: "none" },
+    // Push in toward the star as the visitor reads.
+    gsap.to(zoom.current, {
+      scale: PUSH,
+      ease: "power1.inOut",
       scrollTrigger: { trigger: drift.current, start: "top 35%", end: "bottom 30%", scrub: 1 },
     });
-    push
-      .to(zoom.current, { scale: 1 / MACRO.w, duration: 1, ease: "power1.inOut" }, 0)
-      .fromTo(macro.current, { opacity: 0 }, { opacity: 1, duration: 0.45 }, 0.45);
 
     const heading = sec.querySelector<HTMLElement>("[data-heading]")!;
     const split = SplitText.create(heading, { type: "words", mask: "words" });
@@ -98,21 +94,18 @@ export function PoetryOfGold() {
               <div
                 ref={zoom}
                 className="absolute inset-0 will-change-transform"
-                style={{ transformOrigin: `${(MACRO.x + MACRO.w / 2) * 100}% ${(MACRO.y + MACRO.h / 2) * 100}%` }}
+                style={{ transformOrigin: `${STAR.x * 100}% ${STAR.y * 100}%` }}
               >
-                <Photo k="pearl-portrait" alt={piece.alt} sizes="(min-width: 900px) 36vw, 92vw" className="h-full w-full" imgClassName="h-full w-full object-cover" />
-                <div
-                  ref={macro}
-                  className="absolute opacity-0"
-                  style={{ left: `${MACRO.x * 100}%`, top: `${MACRO.y * 100}%`, width: `${MACRO.w * 100}%`, height: `${MACRO.h * 100}%` }}
-                >
-                  <Photo k="pearl-macro" alt="" decorative sizes="(min-width: 900px) 36vw, 92vw" className="h-full w-full" imgClassName="h-full w-full object-cover" />
-                </div>
+                {/* Sized for the push-in, so the close of the move stays sharp */}
+                <Photo k="gr003001" alt={piece.alt} sizes="(min-width: 900px) 64vw, 100vw" className="h-full w-full" imgClassName="h-full w-full object-cover" />
               </div>
               <Film slot="gold" className="absolute inset-0 h-full w-full object-cover" />
             </div>
           </div>
-          <figcaption className="t-small mt-5 text-[var(--fg-faint)]">{piece.name}</figcaption>
+          <figcaption className="t-small mt-5 flex justify-between gap-6 text-[var(--fg-faint)]">
+            <span>{piece.name}</span>
+            <span>{piece.code}</span>
+          </figcaption>
         </figure>
 
         <div className="min-[900px]:col-span-5 min-[900px]:col-start-8">
@@ -130,8 +123,8 @@ export function PoetryOfGold() {
             <Link href={`/pieces/${piece.slug}/`} className="btn">
               View the {piece.name}
             </Link>
-            <Link href="/collections/necklaces/" className="link-line">
-              Necklaces
+            <Link href="/collections/statement/" className="link-line">
+              Statement Pieces
             </Link>
           </div>
         </div>

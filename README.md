@@ -34,11 +34,11 @@ The build is fully static, so it deploys anywhere:
 | What | Where |
 |---|---|
 | Brand lines, contact email, social links, appointment endpoint | `src/content/site.ts` |
-| Pieces (names, descriptions, verified details) and collections | `src/content/catalogue.ts` |
+| Pieces (model codes, names, descriptions, verified details) and collections | `src/content/catalogue.ts` |
 | Images and their focal points (drive camera, spotlight, loupe) | `src/content/media.ts` |
 | Films (Higgsfield slots) | `src/content/films.ts` |
 
-**Before launch, replace the placeholders** in `site.ts` (domain, email, social URLs) and confirm the piece names in `catalogue.ts`. Add verified specifications to each piece's `details` array (e.g. `{ label: "Metal", value: "…" }`); the piece page then shows a details table instead of the "shared during a private appointment" note. Nothing on the site states prices, certifications, gem specs or stock.
+**Before launch, replace the placeholders** in `site.ts` (domain, email, social URLs) and check the English piece names in `catalogue.ts` (each piece also keeps its Turkish model name). Add verified specifications to each piece's `details` array (e.g. `{ label: "Metal", value: "…" }`); the piece page then shows a details table instead of the "shared during a private appointment" note. Nothing on the site states prices, certifications, gem specs or stock.
 
 ### Appointment requests
 
@@ -46,13 +46,13 @@ With `appointmentEndpoint` empty (the default), the form validates and prepares 
 
 ### Replacing or adding photographs
 
-Put the source PNG/JPG in `assets/source/` and run:
+Product photographs live in `assets/source/products/`, one per model, named by model code (e.g. `ES004005.jpg`). To add or replace one, put the photograph there, add or update the piece in `src/content/catalogue.ts`, then run:
 
 ```bash
 npm run images     # python3 + Pillow (with AVIF support)
 ```
 
-This writes AVIF + WebP sizes, the detail crops, the blurred silk backdrop, the grain tile and `og.jpg`. If the framing changes, update the focal points in `src/content/media.ts`. The spotlights, camera moves and loupe all aim at those points.
+This writes AVIF + WebP sizes, the chapter crops, the grain tile, `og.jpg` and `src/content/media-sizes.json`. If a new piece's ring isn't centred, set its focal point in `src/content/media.ts`: crops, spotlights, camera moves and the loupe all aim at those points.
 
 ### Adding Higgsfield films
 

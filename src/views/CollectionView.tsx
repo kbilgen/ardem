@@ -6,7 +6,7 @@ export function CollectionView({ slug }: { slug: CollectionSlug }) {
   const c = getCollection(slug)!;
   const list = piecesIn(slug);
   const others = collections.filter((x) => x.slug !== slug);
-  const atmo = slug === "statement" ? "emerald" : slug === "necklaces" ? "ivory" : "obsidian";
+  const atmo = slug === "colour" ? "emerald" : slug === "statement" ? "ivory" : "obsidian";
   const tone = atmo === "ivory" ? "light" : "dark";
 
   return (
@@ -26,7 +26,10 @@ export function CollectionView({ slug }: { slug: CollectionSlug }) {
           }`}
         >
           {list.map((p, i) => (
-            <li key={p.slug} className={list.length === 1 ? "min-[900px]:col-span-6 min-[900px]:col-start-4" : i % 2 ? "sm:mt-[10vh]" : ""}>
+            <li
+              key={p.slug}
+              className={list.length === 1 ? "min-[900px]:col-span-6 min-[900px]:col-start-4" : list.length <= 3 && i % 2 ? "sm:mt-[10vh]" : ""}
+            >
               <PieceTile piece={p} headingLevel={2} sizes={list.length === 1 ? "(min-width: 900px) 46vw, 92vw" : "(min-width: 1100px) 30vw, (min-width: 640px) 45vw, 92vw"} />
             </li>
           ))}

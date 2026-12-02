@@ -370,6 +370,34 @@ html.lenis, html.lenis body { height: auto; }
 
 .low-power .grain { animation: none; }
 
+/* Chapter V stage: full-bleed on phones, a tall centred 3:4 panel on wide screens */
+.promise-stage { position: absolute; inset: 0; }
+@media (orientation: portrait) {
+  .promise-stage { top: -26vh; }
+}
+@media (min-width: 900px) and (orientation: landscape) {
+  .promise-stage {
+    --pw: min(100vw, 108svh);
+    top: -44svh;
+    bottom: auto;
+    height: 144svh;
+    left: calc(50% - var(--pw) / 2);
+    right: auto;
+    width: var(--pw);
+  }
+}
+.promise-panel-edges { display: none; }
+@media (min-width: 900px) and (orientation: landscape) {
+  .promise-panel-edges {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    pointer-events: none;
+    background: linear-gradient(to right, #0b0b0d, transparent 16%, transparent 84%, #0b0b0d);
+  }
+}
+
 /* ---------- Custom cursor (fine pointers only; added by script) ---------- */
 html.has-cursor, html.has-cursor a, html.has-cursor button, html.has-cursor [role="button"] { cursor: none; }
 html.has-cursor input, html.has-cursor textarea, html.has-cursor select { cursor: auto; }

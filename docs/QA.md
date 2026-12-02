@@ -41,7 +41,7 @@ The workspace this was built in couldn't reach the npm registry, so the Next.js 
 - The botanical shadow read as a smudge, so it was removed.
 - The Chapter V beam had hard triangular edges. The blur now sits outside the clip.
 - On phones the Chapter V stone sat low enough to touch the chapter label, and the hero stone sat low on tall screens. On portrait screens the stage now extends upward.
-- The pearl crossfade ghosted two different crops. It is now an aligned push-in that dissolves into the close-up.
+- The Chapter IV crossfade ghosted two different crops. It is now a single aligned push-in.
 - After jumping back into a pinned chapter, the nav kept the wrong tone and the chapter index missed it. Both now measure the chapter's full pinned length.
 - The loupe's magnified image downloaded at page load. It now loads lazily.
 - The preview relied on a `<base>` tag that sandboxed hosts may ignore. All preview paths are now page-relative.
@@ -55,6 +55,14 @@ Only Chromium was available here. Please check:
 - [ ] **Firefox**: scrubbed CSS-variable mask radius performance
 - [ ] **Android mid-range**: pin smoothness. If it stutters, lower `density` on `<Particles>` or remove the grain on mobile
 - [ ] **iOS address-bar resize** during pinned chapters (ScrollTrigger `ignoreMobileResize` is on)
+
+## Photography update (December 2026)
+
+The four reference photographs were replaced by ARDEM's 21 product photographs, and the chapters were re-cast around them (see `docs/CREATIVE_DIRECTION.md`). Re-tested at 390, 834 and 1440 px: no console errors, no horizontal overflow, all internal links resolve, quick view, menu, loupe and appointment form (now listing all 21 pieces with model codes, pre-selecting from `#slug`) behave as before.
+
+Fixes made while re-testing:
+- Phones: the landscape hero photograph put the stone behind the name. On portrait screens the photograph now fills the top two thirds and the name sits beneath it.
+- Wide screens: Chapter V's title overlapped the ring. The photograph now hangs as a tall centred panel with the ring above the words and a shade under them.
 
 ## Before launch
 

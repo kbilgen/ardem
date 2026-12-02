@@ -22,7 +22,7 @@ export function AppointmentForm() {
   const [status, setStatus] = useState<Status>({ kind: "idle" });
   const [copied, setCopied] = useState(false);
 
-  // Arriving from a piece (/appointment/#eternal-solitaire) pre-selects it.
+  // Arriving from a piece (/appointment/#classic-solitaire) pre-selects it.
   useEffect(() => {
     const slug = decodeURIComponent(window.location.hash.slice(1));
     if (pieces.some((p) => p.slug === slug)) setF((x) => ({ ...x, pieces: [slug] }));
@@ -38,7 +38,7 @@ export function AppointmentForm() {
   };
 
   const body = () => {
-    const names = pieces.filter((p) => f.pieces.includes(p.slug)).map((p) => p.name);
+    const names = pieces.filter((p) => f.pieces.includes(p.slug)).map((p) => `${p.name} (${p.code})`);
     return [
       `Name: ${f.name}`,
       `Email: ${f.email}`,
@@ -168,7 +168,9 @@ export function AppointmentForm() {
                   onChange={() => set("pieces", on ? f.pieces.filter((s) => s !== p.slug) : [...f.pieces, p.slug])}
                   className="h-4 w-4 accent-[var(--accent)]"
                 />
-                <span>{p.name}</span>
+                <span>
+                  {p.name} <span className="text-[var(--fg-faint)]">{p.code}</span>
+                </span>
               </label>
             );
           })}

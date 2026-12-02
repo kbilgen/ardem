@@ -9,7 +9,7 @@ export function pages(): Page[] {
   const t = (s: string) => `${s} — ${site.name}`;
   return [
     { file: "index.html", route: { kind: "home", path: "/" }, title: `${site.name} — ${site.tagline}`, description: site.description },
-    { file: "collections/index.html", route: { kind: "collections", path: "/collections/" }, title: t("The Collections"), description: "Rings, necklaces, statement pieces and bridal jewellery by ARDEM." },
+    { file: "collections/index.html", route: { kind: "collections", path: "/collections/" }, title: t("The Collections"), description: "Bridal solitaires, coloured stones, statement pieces and bracelets by ARDEM." },
     ...collections.map((c) => ({
       file: `collections/${c.slug}/index.html`,
       route: { kind: "collection" as const, path: `/collections/${c.slug}/`, slug: c.slug },

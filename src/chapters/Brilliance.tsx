@@ -10,19 +10,19 @@ import { media, type FocalPoint } from "@/content/media";
 import { getPiece } from "@/content/catalogue";
 import { useMotion } from "@/lib/motion";
 
-const M = media.brilliance;
+const M = media["es004005-stage"];
 
 /** The loupe tour: where it rests, and what the visitor is looking at. */
 const STOPS: { at: FocalPoint; title: string; text: string }[] = [
-  { at: M.focal.stone, title: "The crown", text: "Light enters through the table and returns from the facets beneath it." },
-  { at: M.focal.claw, title: "Four claws", text: "The stone sits high in four claws, open to light from every side." },
-  { at: M.focal.band, title: "The band", text: "A slender band, divided at the shoulders, carries the light around the hand." },
+  { at: M.focal.stone, title: "The centre stone", text: "Light enters through the table and returns from the facets beneath it." },
+  { at: M.focal.halo, title: "The halo", text: "A ring of small stones around the centre gathers more light to it." },
+  { at: M.focal.band, title: "The crossing bands", text: "Two stone-set bands cross at the shoulders and carry the light around the hand." },
 ];
 
 /**
  * Chapter II — The Art of Brilliance.
- * A jeweller's loupe tours the ring in near-darkness: the crown, a claw, the
- * band. Each stop lifts the light a little more, until the loupe is set down
+ * A jeweller's loupe tours the Crossover Halo Solitaire in near-darkness: the
+ * centre stone, the halo, the crossing bands. Each stop lifts the light a little more, until the loupe is set down
  * and the whole ring stands in a clean composition beside the words.
  */
 export function Brilliance() {
@@ -32,14 +32,14 @@ export function Brilliance() {
   const loupe = useRef<HTMLDivElement>(null);
   const loupeImg = useRef<HTMLImageElement>(null);
   const finale = useRef<HTMLDivElement>(null);
-  const piece = getPiece("dawn-solitaire")!;
+  const piece = getPiece("crossover-halo-solitaire")!;
 
   useMotion(root, ({ desktop, reduce }) => {
     const sec = root.current!;
     if (reduce) return;
     sec.dataset.tour = "on";
 
-    const K = desktop ? 2.3 : 2.6; // magnification
+    const K = desktop ? 1.9 : 2.2; // magnification (kept below the photograph's native detail)
     const state = { x: STOPS[0].at.x, y: STOPS[0].at.y, o: 0, s: 0.86 };
     let w = 0;
     let h = 0;
@@ -136,14 +136,17 @@ export function Brilliance() {
           <figure className="relative m-0">
             <div ref={frame} className="relative w-full will-change-transform" style={{ aspectRatio: `${M.width} / ${M.height}` }}>
               <div className="absolute inset-0 overflow-hidden">
-                <Photo k="brilliance" alt={piece.alt} sizes="(min-width: 900px) 58vw, 92vw" className="h-full w-full" imgClassName="h-full w-full object-cover" />
+                <Photo k="es004005-stage" alt={piece.alt} sizes="(min-width: 900px) 58vw, 92vw" className="h-full w-full" imgClassName="h-full w-full object-cover" />
                 <div ref={shade} aria-hidden="true" className="absolute inset-0 bg-obsidian opacity-0" />
               </div>
               <div ref={loupe} className="loupe opacity-0" aria-hidden="true">
-                <img ref={loupeImg} src={photoUrl("brilliance")} alt="" loading="lazy" decoding="async" draggable={false} />
+                <img ref={loupeImg} src={photoUrl("es004005-stage")} alt="" loading="lazy" decoding="async" draggable={false} />
               </div>
             </div>
-            <figcaption className="t-small mt-4 text-[var(--fg-faint)]">{piece.name}</figcaption>
+            <figcaption className="t-small mt-4 flex justify-between gap-6 text-[var(--fg-faint)]">
+              <span>{piece.name}</span>
+              <span>{piece.code}</span>
+            </figcaption>
           </figure>
 
           <div className="relative">
@@ -163,7 +166,7 @@ export function Brilliance() {
                   A celebration of light, detail, and extraordinary elegance.
                 </p>
                 <div data-after className="mt-9">
-                  <Link href="/collections/rings/" className="btn">
+                  <Link href="/collections/bridal/" className="btn">
                     Discover the Collection
                   </Link>
                 </div>
